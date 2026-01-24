@@ -18,177 +18,175 @@ const pinnedPosts = allPostsByDate.filter((p) => p.data.pinned).slice(0, MAX_PIN
 // Notes
 const MAX_NOTES = 5;
 const allNotes = await getCollection("note");
-const latestNotes = allNotes
-	.sort(collectionDateSort)
-	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
+const latestNotes = allNotes.sort(collectionDateSort).slice(0, MAX_NOTES) as CollectionEntry<"note">[];
+
+// Homepage-only cleanup: hide placeholder note so the homepage feels complete
+const latestNotesClean = latestNotes.filter((n) => n.id !== "placeholder");
 ---
 
 <PageLayout meta={{ title: "Home" }}>
-  <!-- PAGE WRAP -->
-  <div class="mx-auto max-w-5xl px-5 sm:px-6">
-    <!-- HERO -->
-<section class="mt-2 sm:mt-6">
-  <div class="rounded-2xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
-    <div class="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
-      <!-- Left: Copy -->
-      <div class="lg:col-span-8">
-        <p class="text-xs font-semibold tracking-[0.18em] text-eclipse-accent/90 uppercase">
-          One insight per day
-        </p>
+	<!-- PAGE WRAP -->
+	<div class="mx-auto max-w-5xl px-5 sm:px-6">
+		<!-- HERO -->
+		<section class="mt-2 sm:mt-6">
+			<div class="rounded-2xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
+				<div class="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+					<!-- Left: Copy -->
+					<div class="lg:col-span-8">
+						<p class="text-xs font-semibold tracking-[0.18em] text-eclipse-accent/90 uppercase">
+							One insight per day
+						</p>
 
-        <h1 class="mt-4 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
-          Market Eclipse
-        </h1>
+						<h1 class="mt-4 text-4xl font-semibold leading-[1.05] text-white sm:text-5xl">
+							Market Eclipse
+						</h1>
 
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
-          Clarity over noise. Structure, regimes, volatility, behavior.
- 
-          This is not a blog about markets. It’s a public research log — written slowly, tested in real time, and refined through cycles. 
-        </p>
+						<p class="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
+							Clarity over noise. Structure, regimes, volatility, behavior. This is not a blog about markets.
+							It’s a public research log — written slowly, tested in real time, and refined through cycles.
+						</p>
 
-        <div class="mt-7 flex flex-wrap gap-3">
-          <a
-            href="/posts/"
-            class="inline-flex items-center justify-center rounded-xl bg-eclipse-accent px-5 py-3 text-sm font-semibold text-black hover:opacity-90"
-          >
-            Read Posts
-          </a>
+						<div class="mt-7 flex flex-wrap gap-3">
+							<a
+								href="/posts/"
+								class="inline-flex items-center justify-center rounded-xl bg-eclipse-accent px-5 py-3 text-sm font-semibold text-black hover:opacity-90"
+							>
+								Read Posts
+							</a>
 
-          <a
-            href="/about/"
-            class="inline-flex items-center justify-center rounded-xl border border-eclipse-border px-5 py-3 text-sm font-semibold text-white/90 hover:bg-white/5"
-          >
-            About
-          </a>
-        </div>
-      </div>
+							<a
+								href="/about/"
+								class="inline-flex items-center justify-center rounded-xl border border-eclipse-border px-5 py-3 text-sm font-semibold text-white/90 hover:bg-white/5"
+							>
+								About
+							</a>
+						</div>
+					</div>
 
-      <!-- Right: Status -->
-      <div class="lg:col-span-4">
-        <div class="rounded-2xl border border-eclipse-border bg-black/10 p-5">
-          <p class="text-xs uppercase tracking-wider text-white/60">Status</p>
-          <p class="mt-2 text-sm font-semibold text-white">Research infrastructure in progress</p>
-          <p class="mt-1 text-sm text-white/70">First public cycle begins shortly</p>
+					<!-- Right: Status -->
+					<div class="lg:col-span-4">
+						<div class="rounded-2xl border border-eclipse-border bg-black/10 p-5">
+							<p class="text-xs uppercase tracking-wider text-white/60">Status</p>
+							<p class="mt-2 text-sm font-semibold text-white">Research infrastructure in progress</p>
+							<p class="mt-1 text-sm text-white/70">First public cycle begins shortly</p>
 
-          <div class="mt-4 h-px w-full bg-white/10"></div>
+							<div class="mt-4 h-px w-full bg-white/10"></div>
 
-          <p class="mt-4 text-xs text-white/60">
-            Focus: structure → regimes → behavior.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+							<p class="mt-4 text-xs text-white/60">Focus: structure → regimes → behavior.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 
+		<!-- PINNED + NOTES -->
+		<section class="mt-10 sm:mt-12">
+			<div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
+				<!-- PINNED POSTS -->
+				<div class="rounded-3xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
+					<div class="flex items-end justify-between border-b border-white/10 px-6 py-5">
+						<h2 class="text-sm font-semibold tracking-[0.16em] uppercase text-white/80">Pinned posts</h2>
+						{allPostsByDate.length > 0 && (
+							<a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/posts/">
+								View all →
+							</a>
+						)}
+					</div>
 
-   <!-- PINNED + NOTES -->
-<section class="mt-10 sm:mt-12">
-  <div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
-    <!-- PINNED POSTS -->
-    <div class="rounded-3xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
-      <div class="flex items-end justify-between border-b border-white/10 px-6 py-5">
-        <h2 class="text-sm font-semibold tracking-[0.16em] uppercase text-white/80">Pinned posts</h2>
-       {allPostsByDate.length > 0 && (
-  <a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/posts/">
-    View all →
-  </a>
-)}
-{allPostsByDate.length > 0 && (
-  <a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/posts/">
-    View all →
-  </a>
-)}
+					<div class="p-6">
+						{pinnedPosts.length ? (
+							<ul class="space-y-3" role="list">
+								{pinnedPosts.map((p) => (
+									<li class="rounded-2xl border border-eclipse-border bg-black/10 px-4 py-4 hover:bg-white/5 transition-colors">
+										<PostPreview post={p} />
+									</li>
+								))}
+							</ul>
+						) : (
+							<div class="rounded-2xl border border-eclipse-border bg-black/10 p-5 text-sm text-white/70">
+								No cornerstone research published yet.
+							</div>
+						)}
+					</div>
+				</div>
 
-      </div>
+				<!-- LATEST NOTES -->
+				<div class="rounded-3xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
+					<div class="flex items-end justify-between border-b border-white/10 px-6 py-5">
+						<div>
+							<h2 class="text-sm font-semibold tracking-[0.16em] uppercase text-white/80">Latest notes</h2>
+							<p class="mt-1 text-xs text-white/60">
+								Short observations, raw fragments, and working ideas.
+							</p>
+						</div>
 
-      <div class="p-6">
-        {pinnedPosts.length ? (
-          <ul class="space-y-3" role="list">
-            {pinnedPosts.map((p) => (
-              <li class="rounded-2xl border border-eclipse-border bg-black/10 px-4 py-4 hover:bg-white/5 transition-colors">
-                <PostPreview post={p} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="rounded-2xl border border-eclipse-border bg-black/10 p-5 text-sm text-white/70">
-            No cornerstone research published yet.
-          </div>
-        )}
-      </div>
-    </div>
+						{latestNotesClean.length > 0 && (
+							<a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/notes/">
+								View all →
+							</a>
+						)}
+					</div>
 
-    <!-- LATEST NOTES -->
-    <div class="rounded-3xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
-      <div class="flex items-end justify-between border-b border-white/10 px-6 py-5">
-        <h2 class="text-sm font-semibold tracking-[0.16em] uppercase text-white/80">Latest notes</h2>
-       {latestNotes.length > 0 && (
-  <a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/notes/">
-    View all →
-  </a>
-)}
+					<div class="p-6">
+						{latestNotesClean.length ? (
+							<ul class="space-y-3" role="list">
+								{latestNotesClean.map((n) => (
+									<li class="rounded-2xl border border-eclipse-border bg-black/10 px-4 py-4 hover:bg-white/5 transition-colors">
+										<a href={`/notes/${n.id}/`} class="block">
+											<div class="text-sm font-semibold text-white/90">{n.data.title}</div>
+											{n.data.description && (
+												<div class="mt-1 text-sm text-white/70 line-clamp-2">
+													{n.data.description}
+												</div>
+											)}
+										</a>
+									</li>
+								))}
+							</ul>
+						) : (
+							<div class="rounded-2xl border border-eclipse-border bg-black/10 p-5 text-sm text-white/70">
+								No notes published yet. This space is for raw signals — before they become full posts.
+							</div>
+						)}
+					</div>
+				</div>
+			</div>
+		</section>
 
-      </div>
+		<!-- LATEST POSTS -->
+		<section class="mt-10 sm:mt-12 pb-24">
+			<div class="rounded-3xl border border-eclipse-border bg-eclipse-panel shadow-soft backdrop-blur">
+				<div class="flex items-end justify-between border-b border-white/10 px-6 py-5">
+					<div>
+						<h2 class="text-sm font-semibold tracking-[0.16em] uppercase text-white/80">Latest posts</h2>
+						<p class="mt-1 text-xs text-white/60">
+							Long form entries — cleaned up after testing the idea.
+						</p>
+					</div>
 
-      <div class="p-6">
-        {latestNotes.length ? (
-          <ul class="space-y-3" role="list">
-            {latestNotes.map((n) => (
-              <li class="rounded-2xl border border-eclipse-border bg-black/10 px-4 py-4 hover:bg-white/5 transition-colors">
-                <a href={`/notes/${n.id}/`} class="block">
-                  <div class="text-sm font-semibold text-white/90">{n.data.title}</div>
-                  {n.data.description && (
-                    <div class="mt-1 text-sm text-white/70 line-clamp-2">
-                      {n.data.description}
-                    </div>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="rounded-2xl border border-eclipse-border bg-black/10 p-5 text-sm text-white/70">
-            No notes yet.
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-</section>
+					{allPostsByDate.length > 0 && (
+						<a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/posts/">
+							View all →
+						</a>
+					)}
+				</div>
 
-    <!-- LATEST POSTS -->
-    <section class="mt-10 sm:mt-12 pb-24">
-     <div class="mb-6 flex items-end justify-between">
-  <div>
-    <h2 class="text-sm font-semibold tracking-[0.16em] uppercase text-white/80">Latest posts</h2>
-    <p class="mt-1 text-xs text-white/60">
-      Longer form entries — cleaned up after testing the idea.
-    </p>
-  </div>
-
-  {allPostsByDate.length > 0 && (
-    <a class="text-xs font-semibold text-eclipse-accent hover:underline" href="/posts/">
-      View all →
-    </a>
-  )}
-</div>
-
-
-     {latestPosts.length > 0 ? (
-  <ul class="space-y-4" role="list">
-    {latestPosts.map((p) => (
-      <li class="rounded-2xl border border-white/10 bg-black/10 p-4 hover:bg-white/5 transition-colors">
-        <PostPreview post={p} />
-      </li>
-    ))}
-  </ul>
-) : (
- <div class="rounded-2xl border border-white/10 bg-black/10 p-5 text-sm text-white/70">
-  No posts published yet. The first entries will set the baseline — structure, regimes, behavior.
-</div>
-)}
-
-    </section>
-  </div>
+				<div class="p-6">
+					{latestPosts.length > 0 ? (
+						<ul class="space-y-3" role="list">
+							{latestPosts.map((p) => (
+								<li class="rounded-2xl border border-white/10 bg-black/10 p-4 hover:bg-white/5 transition-colors">
+									<PostPreview post={p} />
+								</li>
+							))}
+						</ul>
+					) : (
+						<div class="rounded-2xl border border-white/10 bg-black/10 p-5 text-sm text-white/70">
+							No posts published yet. The first entries will set the baseline — structure, regimes, behavior.
+						</div>
+					)}
+				</div>
+			</div>
+		</section>
+	</div>
 </PageLayout>
