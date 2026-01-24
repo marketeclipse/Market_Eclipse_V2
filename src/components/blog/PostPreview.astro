@@ -11,14 +11,25 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 const { as: Tag = "div", post, withDesc = false } = Astro.props;
 ---
 
-<FormattedDate
-	class="min-w-30 font-semibold text-gray-600 dark:text-gray-400"
-	date={post.data.publishDate}
+<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-6">
+  <!-- Date column -->
+  <FormattedDate
+  class="min-w-[7.5rem] text-xs font-semibold tracking-wide text-white/55"
+  date={post.data.publishDate}
 />
 <Tag>
-	{post.data.draft && <span class="text-red-500">(Draft) </span>}
-	<a class="cactus-link" href={`/posts/${post.id}/`}>
-		{post.data.title}
-	</a>
+  {post.data.draft && <span class="text-red-500">(Draft) </span>}
+  <a class="cactus-link text-white/90 hover:text-eclipse-accent" href={`/posts/${post.id}/`}>
+    {post.data.title}
+  </a>
 </Tag>
-{withDesc && <q class="line-clamp-3 italic">{post.data.description}</q>}
+{withDesc && <q class="mt-2 block line-clamp-3 italic text-white/65">{post.data.description}</q>}
+
+
+    {withDesc && (
+      <p class="mt-1 line-clamp-3 text-sm leading-relaxed text-[color:var(--color-global-text)]/75">
+        {post.data.description}
+      </p>
+    )}
+  </div>
+</div>

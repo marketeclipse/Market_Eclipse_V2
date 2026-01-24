@@ -9,14 +9,25 @@ type Props = SiteMeta;
 const { articleDate, description, ogImage, title } = Astro.props;
 
 const titleSeparator = "•";
-const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Always produce a safe, consistent title
+const pageTitle = title ?? siteConfig.title;
+const metaTitle = `${pageTitle} ${titleSeparator} ${siteConfig.title}`;
+
+// Always produce a safe, human default description
+const metaDescription = description?.trim() || siteConfig.description;
+
+// Canonical URL: prefer Astro.site, fallback to current origin (safe in preview/dev)
+const canonicalBase = Astro.site ?? new URL(Astro.url.origin);
+const canonicalURL = new URL(Astro.url.pathname, canonicalBase);
+
+// Social image URL (relative to current request URL)
 const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url).href;
 ---
 
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-<title>{siteTitle}</title>
+<title>{metaTitle}</title>
 
 {/* Icons */}
 <link href="/icon.svg" rel="icon" type="image/svg+xml" />
@@ -36,14 +47,14 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 <link href={canonicalURL} rel="canonical" />
 
 {/* Primary Meta Tags */}
-<meta content={siteTitle} name="title" />
-<meta content={description} name="description" />
+<meta content={metaTitle} name="title" />
+<meta content={metaDescription} name="description" />
 <meta content={siteConfig.author} name="author" />
 
 {/* Open Graph / Facebook */}
 <meta content={articleDate ? "article" : "website"} property="og:type" />
-<meta content={title} property="og:title" />
-<meta content={description} property="og:description" />
+<meta content={metaTitle} property="og:title" />
+<meta content={metaDescription} property="og:description" />
 <meta content={canonicalURL} property="og:url" />
 <meta content={siteConfig.title} property="og:site_name" />
 <meta content={siteConfig.ogLocale} property="og:locale" />
@@ -62,8 +73,8 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 {/* Twitter */}
 <meta content="summary_large_image" property="twitter:card" />
 <meta content={canonicalURL} property="twitter:url" />
-<meta content={title} property="twitter:title" />
-<meta content={description} property="twitter:description" />
+<meta content={metaTitle} property="twitter:title" />
+<meta content={metaDescription} property="twitter:description" />
 <meta content={socialImageURL} property="twitter:image" />
 
 {/* Sitemap */}

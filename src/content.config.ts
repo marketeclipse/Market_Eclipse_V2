@@ -18,10 +18,12 @@ const post = defineCollection({
 			description: z.string(),
 			coverImage: z
 				.object({
-					alt: z.string(),
-					src: image(),
+					alt: z.string().default(""),
+					// tolerate missing images during clean launch
+					src: image().optional(),
 				})
 				.optional(),
+
 			draft: z.boolean().default(false),
 			ogImage: z.string().optional(),
 			tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),

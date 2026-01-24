@@ -90,7 +90,12 @@ export default defineConfig({
 		optimizeDeps: {
 			exclude: ["@resvg/resvg-js"],
 		},
-		plugins: [tailwind(), rawFonts([".ttf", ".woff"])],
+		plugins: [
+			// biome-ignore lint/suspicious/noExplicitAny: Astro/Vite plugin type mismatch (runtime OK)
+			tailwind() as any,
+			// biome-ignore lint/suspicious/noExplicitAny: Custom Vite plugin typing mismatch (runtime OK)
+			rawFonts([".ttf", ".woff"]) as any,
+		],
 	},
 	env: {
 		schema: {

@@ -4,6 +4,15 @@ export default {
 	plugins: [require("@tailwindcss/typography")],
 	theme: {
 		extend: {
+			colors: {
+				eclipse: {
+					bg: "#0f2131",
+					accent: "#f59d0b",
+					panel: "rgba(255,255,255,0.04)",
+					border: "rgba(255,255,255,0.10)",
+				},
+			},
+
 			typography: () => ({
 				DEFAULT: {
 					css: {
